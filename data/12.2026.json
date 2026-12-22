@@ -1,0 +1,736 @@
+{
+  "month": "12.2026",
+  "generatedAt": "2026-12-22T10:50:38.207Z",
+  "sources": {
+    "dbEngines": {
+      "url": "https://db-engines.com/en/ranking",
+      "period": "December 2026"
+    },
+    "brandur": {
+      "url": "https://db-rankings.brandur.org/",
+      "period": "November 2026"
+    },
+    "consensus": {
+      "url": "https://theconsensus.dev/databases.html",
+      "period": "2026-12-21T14:08:39Z",
+      "access": "file"
+    }
+  },
+  "rankings": [
+    {
+      "rank": 1,
+      "name": "PostgreSQL",
+      "type": "Relational, Multi-model",
+      "score": 0.04841188524590165,
+      "sourceRanks": {
+        "dbEngines": 4,
+        "brandur": 1,
+        "consensus": 1
+      }
+    },
+    {
+      "rank": 2,
+      "name": "MySQL",
+      "type": "Relational, Multi-model",
+      "score": 0.047379032258064516,
+      "sourceRanks": {
+        "dbEngines": 2,
+        "brandur": 4,
+        "consensus": 4
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Redis",
+      "type": "Key-value, Multi-model",
+      "score": 0.04670793048402157,
+      "sourceRanks": {
+        "dbEngines": 8,
+        "brandur": 2,
+        "consensus": 3
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Snowflake",
+      "type": "Relational",
+      "score": 0.04598642976252085,
+      "sourceRanks": {
+        "dbEngines": 6,
+        "brandur": 8,
+        "consensus": 2
+      }
+    },
+    {
+      "rank": 5,
+      "name": "MongoDB",
+      "type": "Document, Multi-model",
+      "score": 0.04592074592074592,
+      "sourceRanks": {
+        "dbEngines": 5,
+        "brandur": 6,
+        "consensus": 5
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Microsoft SQL Server",
+      "type": "Relational, Multi-model",
+      "score": 0.04485852311939269,
+      "sourceRanks": {
+        "dbEngines": 3,
+        "brandur": 9,
+        "consensus": 9
+      }
+    },
+    {
+      "rank": 7,
+      "name": "SQLite",
+      "type": "Relational",
+      "score": 0.04404202995752292,
+      "sourceRanks": {
+        "dbEngines": 11,
+        "brandur": 3,
+        "consensus": 11
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Oracle",
+      "type": "Relational, Multi-model",
+      "score": 0.04307908574695011,
+      "sourceRanks": {
+        "dbEngines": 1,
+        "brandur": 17,
+        "consensus": 13
+      }
+    },
+    {
+      "rank": 9,
+      "name": "Elasticsearch",
+      "type": "Multi-model",
+      "score": 0.042553917553917554,
+      "sourceRanks": {
+        "dbEngines": 12,
+        "brandur": 14,
+        "consensus": 6
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Amazon DynamoDB",
+      "type": "Multi-model",
+      "score": 0.0420940170940171,
+      "sourceRanks": {
+        "dbEngines": 18,
+        "brandur": 5,
+        "consensus": 12
+      }
+    },
+    {
+      "rank": 11,
+      "name": "ClickHouse",
+      "type": "Columnar, Multi-model",
+      "score": 0.0403887091536676,
+      "sourceRanks": {
+        "dbEngines": 25,
+        "brandur": 13,
+        "consensus": 7
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Apache Cassandra",
+      "type": "Wide column, Multi-model",
+      "score": 0.03962989451099588,
+      "sourceRanks": {
+        "dbEngines": 10,
+        "brandur": 34,
+        "consensus": 8
+      }
+    },
+    {
+      "rank": 13,
+      "name": "MariaDB",
+      "type": "Relational, Multi-model",
+      "score": 0.03917737080560038,
+      "sourceRanks": {
+        "dbEngines": 13,
+        "brandur": 19,
+        "consensus": 18
+      }
+    },
+    {
+      "rank": 14,
+      "name": "DuckDB",
+      "type": "Relational",
+      "score": 0.03815969656667159,
+      "sourceRanks": {
+        "dbEngines": 41,
+        "brandur": 7,
+        "consensus": 15
+      }
+    },
+    {
+      "rank": 15,
+      "name": "Neo4j",
+      "type": "Graph",
+      "score": 0.03785301668806162,
+      "sourceRanks": {
+        "dbEngines": 20,
+        "brandur": 22,
+        "consensus": 16
+      }
+    },
+    {
+      "rank": 16,
+      "name": "Memcached",
+      "type": "Key-value",
+      "score": 0.03409988385598142,
+      "sourceRanks": {
+        "dbEngines": 40,
+        "brandur": 24,
+        "consensus": 22
+      }
+    },
+    {
+      "rank": 17,
+      "name": "InfluxDB",
+      "type": "Time Series, Multi-model",
+      "score": 0.03386100579083035,
+      "sourceRanks": {
+        "dbEngines": 31,
+        "brandur": 35,
+        "consensus": 21
+      }
+    },
+    {
+      "rank": 18,
+      "name": "Microsoft Azure Cosmos DB",
+      "type": "Multi-model",
+      "score": 0.03293428956239605,
+      "sourceRanks": {
+        "dbEngines": 29,
+        "brandur": 27,
+        "consensus": 38
+      }
+    },
+    {
+      "rank": 19,
+      "name": "Valkey",
+      "type": "Key-value",
+      "score": 0.032039923616662226,
+      "sourceRanks": {
+        "dbEngines": 79,
+        "brandur": 21,
+        "consensus": 20
+      }
+    },
+    {
+      "rank": 20,
+      "name": "CockroachDB",
+      "type": "Multi-model",
+      "score": 0.03090052308802309,
+      "sourceRanks": {
+        "dbEngines": 68,
+        "brandur": 39,
+        "consensus": 17
+      }
+    },
+    {
+      "rank": 21,
+      "name": "ScyllaDB",
+      "type": "Wide column, Multi-model",
+      "score": 0.030208096346817565,
+      "sourceRanks": {
+        "dbEngines": 71,
+        "brandur": 23,
+        "consensus": 35
+      }
+    },
+    {
+      "rank": 22,
+      "name": "TimescaleDB",
+      "type": "Time Series, Multi-model",
+      "score": 0.03016532194273058,
+      "sourceRanks": {
+        "dbEngines": 60,
+        "brandur": 38,
+        "consensus": 26
+      }
+    },
+    {
+      "rank": 23,
+      "name": "Databricks",
+      "type": "Multi-model",
+      "score": 0.029211087420042643,
+      "sourceRanks": {
+        "dbEngines": 7,
+        "brandur": 10,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 24,
+      "name": "Google BigQuery",
+      "type": "Relational",
+      "score": 0.026547116736990152,
+      "sourceRanks": {
+        "dbEngines": 19,
+        "brandur": 12,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 25,
+      "name": "IBM Db2",
+      "type": "Relational, Multi-model",
+      "score": 0.02625745950554135,
+      "sourceRanks": {
+        "dbEngines": 9,
+        "brandur": null,
+        "consensus": 25
+      }
+    },
+    {
+      "rank": 26,
+      "name": "OpenSearch",
+      "type": "Multi-model",
+      "score": 0.02452153110047847,
+      "sourceRanks": {
+        "dbEngines": 28,
+        "brandur": 16,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 27,
+      "name": "Amazon Redshift",
+      "type": "Relational",
+      "score": 0.023859649122807018,
+      "sourceRanks": {
+        "dbEngines": 35,
+        "brandur": 15,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 28,
+      "name": "Trino",
+      "type": "Relational, Multi-model",
+      "score": 0.023544973544973542,
+      "sourceRanks": {
+        "dbEngines": 48,
+        "brandur": null,
+        "consensus": 10
+      }
+    },
+    {
+      "rank": 29,
+      "name": "Google Cloud Firestore",
+      "type": "Document",
+      "score": 0.023430301434776885,
+      "sourceRanks": {
+        "dbEngines": 47,
+        "brandur": 11,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 30,
+      "name": "PostGIS",
+      "type": "Spatial, Multi-model",
+      "score": 0.023122159850307404,
+      "sourceRanks": {
+        "dbEngines": 26,
+        "brandur": null,
+        "consensus": 27
+      }
+    },
+    {
+      "rank": 31,
+      "name": "Apache HBase",
+      "type": "Wide column",
+      "score": 0.02268649064342476,
+      "sourceRanks": {
+        "dbEngines": 34,
+        "brandur": null,
+        "consensus": 23
+      }
+    },
+    {
+      "rank": 32,
+      "name": "etcd",
+      "type": "Key-value",
+      "score": 0.022285443338074917,
+      "sourceRanks": {
+        "dbEngines": 54,
+        "brandur": null,
+        "consensus": 14
+      }
+    },
+    {
+      "rank": 33,
+      "name": "Qdrant",
+      "type": "Vector",
+      "score": 0.021516164994425865,
+      "sourceRanks": {
+        "dbEngines": 55,
+        "brandur": 18,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 34,
+      "name": "RocksDB",
+      "type": "Key-value",
+      "score": 0.0205947357846092,
+      "sourceRanks": {
+        "dbEngines": 66,
+        "brandur": null,
+        "consensus": 19
+      }
+    },
+    {
+      "rank": 35,
+      "name": "Pinecone",
+      "type": "Vector",
+      "score": 0.020186650436193956,
+      "sourceRanks": {
+        "dbEngines": 46,
+        "brandur": 33,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 36,
+      "name": "Milvus",
+      "type": "Vector",
+      "score": 0.019960474308300395,
+      "sourceRanks": {
+        "dbEngines": 50,
+        "brandur": 32,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 37,
+      "name": "Presto",
+      "type": "Relational",
+      "score": 0.019658119658119658,
+      "sourceRanks": {
+        "dbEngines": 57,
+        "brandur": null,
+        "consensus": 30
+      }
+    },
+    {
+      "rank": 38,
+      "name": "Couchbase",
+      "type": "Multi-model",
+      "score": 0.019615384615384618,
+      "sourceRanks": {
+        "dbEngines": 44,
+        "brandur": 40,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 39,
+      "name": "Apache Druid",
+      "type": "Multi-model",
+      "score": 0.018504626156539136,
+      "sourceRanks": {
+        "dbEngines": 69,
+        "brandur": null,
+        "consensus": 33
+      }
+    },
+    {
+      "rank": 40,
+      "name": "Weaviate",
+      "type": "Vector",
+      "score": 0.018183294098546958,
+      "sourceRanks": {
+        "dbEngines": 67,
+        "brandur": 37,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 41,
+      "name": "Google Cloud Spanner",
+      "type": "Relational",
+      "score": 0.01805401405845357,
+      "sourceRanks": {
+        "dbEngines": 99,
+        "brandur": 25,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 42,
+      "name": "CouchDB",
+      "type": "Document, Multi-model",
+      "score": 0.017927170868347338,
+      "sourceRanks": {
+        "dbEngines": 59,
+        "brandur": null,
+        "consensus": 45
+      }
+    },
+    {
+      "rank": 43,
+      "name": "Chroma",
+      "type": "Vector",
+      "score": 0.017777777777777778,
+      "sourceRanks": {
+        "dbEngines": 90,
+        "brandur": 30,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 44,
+      "name": "Aerospike",
+      "type": "Multi-model",
+      "score": 0.017692307692307695,
+      "sourceRanks": {
+        "dbEngines": 70,
+        "brandur": null,
+        "consensus": 40
+      }
+    },
+    {
+      "rank": 45,
+      "name": "TiDB",
+      "type": "Relational, Multi-model",
+      "score": 0.017458920187793426,
+      "sourceRanks": {
+        "dbEngines": 82,
+        "brandur": null,
+        "consensus": 36
+      }
+    },
+    {
+      "rank": 46,
+      "name": "Google Cloud Bigtable",
+      "type": "Multi-model",
+      "score": 0.0169061707523246,
+      "sourceRanks": {
+        "dbEngines": 109,
+        "brandur": null,
+        "consensus": 31
+      }
+    },
+    {
+      "rank": 47,
+      "name": "StarRocks",
+      "type": "Relational",
+      "score": 0.016364160184384902,
+      "sourceRanks": {
+        "dbEngines": 135,
+        "brandur": null,
+        "consensus": 29
+      }
+    },
+    {
+      "rank": 48,
+      "name": "Meilisearch",
+      "type": "Multi-model",
+      "score": 0.01624168514412417,
+      "sourceRanks": {
+        "dbEngines": 145,
+        "brandur": 28,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 49,
+      "name": "YugabyteDB",
+      "type": "Relational, Multi-model",
+      "score": 0.01576934392468373,
+      "sourceRanks": {
+        "dbEngines": 105,
+        "brandur": null,
+        "consensus": 43
+      }
+    },
+    {
+      "rank": 50,
+      "name": "QuestDB",
+      "type": "Time Series, Multi-model",
+      "score": 0.015710872162485064,
+      "sourceRanks": {
+        "dbEngines": 95,
+        "brandur": null,
+        "consensus": 48
+      }
+    },
+    {
+      "rank": 51,
+      "name": "Vitess",
+      "type": "Relational, Multi-model",
+      "score": 0.015677257525083612,
+      "sourceRanks": {
+        "dbEngines": 148,
+        "brandur": null,
+        "consensus": 32
+      }
+    },
+    {
+      "rank": 52,
+      "name": "Citus",
+      "type": "Relational, Multi-model",
+      "score": 0.015297202797202798,
+      "sourceRanks": {
+        "dbEngines": 116,
+        "brandur": null,
+        "consensus": 44
+      }
+    },
+    {
+      "rank": 53,
+      "name": "Typesense",
+      "type": "Search engine",
+      "score": 0.0152475845410628,
+      "sourceRanks": {
+        "dbEngines": 147,
+        "brandur": 36,
+        "consensus": null
+      }
+    },
+    {
+      "rank": 54,
+      "name": "LevelDB",
+      "type": "Key-value",
+      "score": 0.015177152232989797,
+      "sourceRanks": {
+        "dbEngines": 137,
+        "brandur": null,
+        "consensus": 39
+      }
+    },
+    {
+      "rank": 55,
+      "name": "FoundationDB",
+      "type": "Multi-model",
+      "score": 0.01514280237684493,
+      "sourceRanks": {
+        "dbEngines": 162,
+        "brandur": null,
+        "consensus": 34
+      }
+    },
+    {
+      "rank": 56,
+      "name": "Memgraph",
+      "type": "Graph",
+      "score": 0.014284340130819546,
+      "sourceRanks": {
+        "dbEngines": 124,
+        "brandur": null,
+        "consensus": 53
+      }
+    },
+    {
+      "rank": 57,
+      "name": "LMDB",
+      "type": "Key-value",
+      "score": 0.01427616501145913,
+      "sourceRanks": {
+        "dbEngines": 127,
+        "brandur": null,
+        "consensus": 52
+      }
+    },
+    {
+      "rank": 58,
+      "name": "SurrealDB",
+      "type": "Multi-model",
+      "score": 0.014173298757041939,
+      "sourceRanks": {
+        "dbEngines": 151,
+        "brandur": null,
+        "consensus": 46
+      }
+    },
+    {
+      "rank": 59,
+      "name": "Apache Pinot",
+      "type": "Relational",
+      "score": 0.013830405111078845,
+      "sourceRanks": {
+        "dbEngines": 224,
+        "brandur": null,
+        "consensus": 37
+      }
+    },
+    {
+      "rank": 60,
+      "name": "Percona Server for MySQL",
+      "type": "Relational",
+      "score": 0.013208333333333332,
+      "sourceRanks": {
+        "dbEngines": 132,
+        "brandur": null,
+        "consensus": 65
+      }
+    },
+    {
+      "rank": 61,
+      "name": "Apache Doris",
+      "type": "Relational",
+      "score": 0.013116424182611188,
+      "sourceRanks": {
+        "dbEngines": 251,
+        "brandur": null,
+        "consensus": 41
+      }
+    },
+    {
+      "rank": 62,
+      "name": "Dragonfly",
+      "type": "Key-value",
+      "score": 0.012268433321064899,
+      "sourceRanks": {
+        "dbEngines": 226,
+        "brandur": null,
+        "consensus": 54
+      }
+    },
+    {
+      "rank": 63,
+      "name": "RisingWave",
+      "type": "Relational",
+      "score": 0.012217811957330687,
+      "sourceRanks": {
+        "dbEngines": 218,
+        "brandur": null,
+        "consensus": 56
+      }
+    },
+    {
+      "rank": 64,
+      "name": "Amazon Keyspaces",
+      "type": "Wide column",
+      "score": 0.012043783478058356,
+      "sourceRanks": {
+        "dbEngines": 173,
+        "brandur": null,
+        "consensus": 69
+      }
+    },
+    {
+      "rank": 65,
+      "name": "Badger",
+      "type": "Key-value",
+      "score": 0.010827098919368245,
+      "sourceRanks": {
+        "dbEngines": 341,
+        "brandur": null,
+        "consensus": 60
+      }
+    }
+  ]
+}
