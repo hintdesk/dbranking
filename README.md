@@ -14,7 +14,7 @@ Only databases in DB-Engines and at least one other source are included. Known e
 
 The workflow runs at **00:00 UTC on the 15th of each month**, and can also be started in **Actions → Update rankings and publish → Run workflow**. It uses the latest available ranking from each source, which can refer to different periods; Brandur generally publishes the previous month's ranking. Snapshot metadata records the source periods when available and the UTC collection time.
 
-The GitHub Actions update step disables TLS certificate verification for Node.js source requests to work around certificate-chain errors. This permits intercepted or altered responses; the `curl_cffi` request, local Node.js runs, and other workflow steps still verify certificates.
+The GitHub Actions update step disables TLS certificate verification for DB-Engines and Brandur to work around certificate-chain errors. This permits intercepted or altered responses; The Consensus and local runs still verify certificates. Set `DBRANKING_INSECURE_TLS=1` for the update process only if the same workaround is needed locally.
 
 Run the workflow manually to collect and publish the first snapshot. Pushing changes does not trigger an update or deployment; the site is published after a successful scheduled or manual update.
 
@@ -30,14 +30,13 @@ Push this repository to GitHub and under **Settings → Pages → Build and depl
 
 ## Local development
 
-Requires Node.js 20.19 or newer and Python 3 with `pip`.
+Requires Python 3.12 or newer with `pip`. Node.js 20.19 or newer is optional for the browser JavaScript test.
 
 ```sh
-npm ci
 python -m pip install -r requirements.txt
-npm test
-npm run update
-npm run build
+python -m unittest discover -s tests -v
+python -m scripts.update
+python -m scripts.build
 ```
 
-Serve `_site` with a local HTTP server to view the generated site. `npm run update` requests all three sources and uses the saved HTML if The Consensus is unavailable or invalid.
+Serve `_site` with a local HTTP server to view the generated site. The update requests all three sources and uses the saved HTML if The Consensus is unavailable or invalid. Run `npm test` separately to test the unchanged browser-side history code.
