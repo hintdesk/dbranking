@@ -12,33 +12,61 @@ const pages = {
   'https://db-rankings.brandur.org/': '<button class="month">November 2026</button><button class="filter" data-category=""><span class="count">1</span></button><table class="rankings"><tr><td class="rank">2</td><th class="name">TestDB</th></tr></table>',
 };
 
-test('reads Consensus only from the saved HTML without network requests', async () => {
+test('prefers the live Consensus ranking over the saved HTML', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'db-ranking-'));
   try {
     const savedHtml = join(dir, 'consensus.html');
-    await writeFile(savedHtml, consensusHtml);
+    await writeFile(savedHtml, consensusHtml.replace('>3</span>', '>8</span>'));
     await writeFile(join(dir, '12.2026.json'), 'old data');
     const requests = [];
     const snapshot = await update({
       directory: dir,
       consensusFallback: savedHtml,
+      fetchConsensus: async url => {
+        assert.equal(url, 'https://theconsensus.dev/databases.html');
+        return consensusHtml;
+      },
       now: new Date('2026-12-15T00:00:00Z'),
       fetchPage: async url => {
         requests.push(url);
-        return url === 'https://theconsensus.dev/databases.html' ? consensusHtml : pages[url];
+        return pages[url];
       },
     });
     assert.deepEqual(requests.sort(), [
       'https://db-engines.com/en/ranking',
       'https://db-rankings.brandur.org/',
     ]);
-    assert.equal(snapshot.sources.consensus.access, 'file');
+    assert.equal(snapshot.sources.consensus.access, 'direct');
     assert.equal(snapshot.sources.consensus.period, '2026-12-01T00:00:00Z');
     assert.equal(snapshot.rankings[0].sourceRanks.consensus, 3);
     const saved = JSON.parse(await readFile(join(dir, '12.2026.json'), 'utf8'));
-    assert.equal(saved.sources.consensus.access, 'file');
+    assert.equal(saved.sources.consensus.access, 'direct');
     assert.equal(saved.rankings[0].name, 'TestDB');
     assert.equal(saved.rankings[0].score, 1 / 61 + 1 / 62 + 1 / 63);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('uses saved Consensus HTML when live fetch fails or returns invalid data', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'db-ranking-'));
+  try {
+    const savedHtml = join(dir, 'consensus.html');
+    await writeFile(savedHtml, consensusHtml);
+    for (const fetchConsensus of [
+      async () => { throw new Error('HTTP 403'); },
+      async () => '<html>invalid</html>',
+    ]) {
+      const snapshot = await update({
+        directory: dir,
+        consensusFallback: savedHtml,
+        fetchConsensus,
+        now: new Date('2026-12-15T00:00:00Z'),
+        fetchPage: async url => pages[url],
+      });
+      assert.equal(snapshot.sources.consensus.access, 'file');
+      assert.equal(snapshot.rankings[0].sourceRanks.consensus, 3);
+    }
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -51,7 +79,7 @@ test('a failed source leaves an existing monthly snapshot untouched', async () =
     const savedHtml = join(dir, 'consensus.html');
     await writeFile(file, 'previous data');
     await writeFile(savedHtml, consensusHtml);
-    await assert.rejects(update({ directory: dir, consensusFallback: savedHtml, now: new Date('2026-12-15T00:00:00Z'), fetchPage: async () => { throw new Error('HTTP 403'); } }), /403/);
+    await assert.rejects(update({ directory: dir, consensusFallback: savedHtml, fetchConsensus: async () => consensusHtml, now: new Date('2026-12-15T00:00:00Z'), fetchPage: async () => { throw new Error('HTTP 403'); } }), /403/);
     assert.equal(await readFile(file, 'utf8'), 'previous data');
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -64,7 +92,7 @@ test('a missing or invalid saved Consensus file leaves the existing snapshot unt
     const file = join(dir, '12.2026.json');
     const savedHtml = join(dir, 'consensus.html');
     await writeFile(file, 'previous data');
-    const options = { directory: dir, consensusFallback: savedHtml, now: new Date('2026-12-15T00:00:00Z'), fetchPage: async url => pages[url] };
+    const options = { directory: dir, consensusFallback: savedHtml, fetchConsensus: async () => { throw new Error('Live unavailable'); }, now: new Date('2026-12-15T00:00:00Z'), fetchPage: async url => pages[url] };
     await assert.rejects(update(options), /consensus\.html/);
     assert.equal(await readFile(file, 'utf8'), 'previous data');
     await writeFile(savedHtml, '<html>invalid</html>');
