@@ -7,15 +7,66 @@ import { createServer } from 'node:http';
 import { fetchPage, update } from '../scripts/update.mjs';
 
 const api = 'https://archive.org/wayback/available?url=https://theconsensus.dev/databases.html';
+const direct = 'https://theconsensus.dev/databases.html';
 const archived = 'https://web.archive.org/web/20261219235112/https://theconsensus.dev/databases.html';
 const archivedHttp = archived.replace('https://web.archive.org', 'http://web.archive.org');
 const consensusHtml = '<span class="posts-filter-count">1 databases, ranked.</span><span class="posts-filter-updated"><time datetime="2026-12-01T00:00:00Z"></time></span><section class="rankings-panel"><div class="job-row"><span class="company-rank">3</span><a class="local-company">TestDB</a></div></section>';
 const pages = {
   'https://db-engines.com/en/ranking': '<table class="dbi"><tr><td>1 systems in ranking, December 2026<tr><td>1.<th><a href="/en/system/TestDB">TestDB</a><th>Relational</table>',
   'https://db-rankings.brandur.org/': '<button class="month">November 2026</button><button class="filter" data-category=""><span class="count">1</span></button><table class="rankings"><tr><td class="rank">2</td><th class="name">TestDB</th></tr></table>',
+  [direct]: '<html>blocked</html>',
   [api]: JSON.stringify({ archived_snapshots: { closest: { status: '200', available: true, url: archivedHttp, timestamp: '20261219235112' } } }),
   [archived]: consensusHtml,
 };
+
+test('uses the direct Consensus ranking without requesting Wayback', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'db-ranking-'));
+  try {
+    const requests = [];
+    const snapshot = await update({
+      directory: dir,
+      consensusFallback: join(dir, 'missing.html'),
+      now: new Date('2026-12-15T00:00:00Z'),
+      fetchPage: async url => {
+        requests.push(url);
+        return url === direct ? consensusHtml : pages[url];
+      },
+    });
+    assert.equal(snapshot.sources.consensus.access, 'direct');
+    assert.equal(snapshot.sources.consensus.period, '2026-12-01T00:00:00Z');
+    assert.equal(snapshot.rankings[0].sourceRanks.consensus, 3);
+    assert.ok(requests.includes(direct));
+    assert.ok(!requests.includes(api));
+    assert.ok(!requests.includes(archived));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('falls back to Wayback when the direct Consensus request fails or has invalid HTML', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'db-ranking-'));
+  try {
+    for (const fail of ['request', 'html']) {
+      const requests = [];
+      const snapshot = await update({
+        directory: dir,
+        consensusFallback: join(dir, 'missing.html'),
+        now: new Date('2026-12-15T00:00:00Z'),
+        fetchPage: async url => {
+          requests.push(url);
+          if (url === direct && fail === 'request') throw new Error('HTTP 403');
+          return pages[url];
+        },
+      });
+      assert.equal(snapshot.sources.consensus.access, 'archive');
+      assert.ok(requests.indexOf(direct) < requests.indexOf(api));
+      assert.ok(requests.includes(direct));
+      assert.ok(requests.includes(archived));
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 
 test('a failed source leaves an existing monthly snapshot untouched', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'db-ranking-'));

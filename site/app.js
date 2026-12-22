@@ -68,18 +68,9 @@ function render() {
       td.textContent = value;
       tr.append(td);
     }
-    const timeline = document.createElement('td');
-    timeline.className = 'history-text';
-    row.ranks.forEach((rank, index) => {
-      const span = document.createElement('span');
-      const label = document.createElement('small');
-      label.textContent = history.months[index] + ' ';
-      span.append(label, rank === null ? '—' : `#${rank}`);
-      timeline.append(span);
-    });
     const score = document.createElement('td');
     score.textContent = row.score.toFixed(5);
-    tr.append(timeline, score);
+    tr.append(score);
     body.append(tr);
   }
   $('#status').textContent = rows.length ? '' : history.rows.length ? 'No databases match your search.' : 'No snapshots yet. In GitHub, run Actions → Update rankings and publish → Run workflow to collect the first ranking.';
@@ -107,7 +98,7 @@ async function main() {
     $('#source-periods').textContent = 'Latest source periods: ' + Object.entries(names).map(([key, name]) => {
       const source = latest.sources[key];
       const archiveDate = source.archiveTimestamp && `${source.archiveTimestamp.slice(0, 4)}-${source.archiveTimestamp.slice(4, 6)}-${source.archiveTimestamp.slice(6, 8)}`;
-      const provenance = source.access === 'file' ? ' (saved HTML)' : source.access === 'archive' ? ` (Wayback snapshot ${archiveDate})` : '';
+      const provenance = source.access === 'file' ? ' (saved HTML)' : source.access === 'archive' ? ` (Wayback snapshot ${archiveDate})` : source.access === 'direct' ? ' (direct)' : '';
       return `${name}: ${source.period ?? 'not specified'}${provenance}`;
     }).join(' · ');
   }

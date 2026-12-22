@@ -13,6 +13,14 @@ export async function fetchPage(url, timeout = 30000) {
 }
 
 async function loadConsensus(fetchSource, fallback) {
+  let directError;
+  try {
+    return { data: parseConsensus(await fetchSource(sources.consensus)), access: 'direct' };
+  } catch (error) {
+    directError = error;
+    console.warn(`The Consensus direct source failed (${error.message}); trying Wayback.`);
+  }
+
   try {
     const api = `https://archive.org/wayback/available?url=${sources.consensus}`;
     const metadata = JSON.parse(await fetchSource(api));
@@ -35,7 +43,7 @@ async function loadConsensus(fetchSource, fallback) {
     try {
       return { data: parseConsensus(await readFile(fallback, 'utf8')), access: 'file' };
     } catch (fallbackError) {
-      throw new AggregateError([error, fallbackError], `The Consensus Wayback source and fallback file ${fallback} both failed: ${fallbackError.message}`);
+      throw new AggregateError([directError, error, fallbackError], `The Consensus direct source, Wayback source and fallback file ${fallback} all failed: ${fallbackError.message}`);
     }
   }
 }
