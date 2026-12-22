@@ -82,7 +82,7 @@ function render() {
     tr.append(timeline, score);
     body.append(tr);
   }
-  $('#status').textContent = rows.length ? '' : history.rows.length ? 'No databases match your search.' : 'No snapshots yet. The first successful workflow run will publish the ranking.';
+  $('#status').textContent = rows.length ? '' : history.rows.length ? 'No databases match your search.' : 'No snapshots yet. In GitHub, run Actions → Update rankings and publish → Run workflow to collect the first ranking.';
   $('#ranking-table').hidden = !rows.length;
   drawChart(rows, history.months);
 }

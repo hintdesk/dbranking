@@ -14,6 +14,10 @@ Only databases in DB-Engines and at least one other source are included. Known e
 
 The workflow runs at **00:00 UTC on the 15th of each month**, and can also be started in **Actions → Update rankings and publish → Run workflow**. It uses the latest available ranking from each source, which can refer to different periods; Brandur generally publishes the previous month's ranking. Snapshot metadata records the source periods when available and the UTC collection time.
 
+The GitHub Actions update step disables TLS certificate verification for its source requests to work around certificate-chain errors. This permits intercepted or altered responses; local runs and other workflow steps still verify certificates.
+
+After the initial deployment, run the workflow manually to collect the first snapshot; a push deploys existing data but does not collect it. The site stays empty until a snapshot has been collected and published.
+
 A successful run replaces `data/MM.YYYY.json` for the UTC month of collection and commits it to the default branch. For The Consensus, the updater looks up the closest Wayback snapshot through the availability API, then downloads the archived page with a 400 ms timeout for the complete response. The availability API uses the standard 30-second request timeout. If the lookup or download fails, no snapshot is available, or its ranking cannot be parsed, the update uses the manually saved `data/consensus.html`. To provide it to GitHub Actions, add or update that file on the default branch before running the workflow.
 
 Both Wayback and the saved HTML can be stale; keep the saved file current. The snapshot records whether The Consensus came from Wayback or the saved file (`sources.consensus.access`), the archive URL and capture timestamp when applicable, and the source's update time if available. The site identifies the source used. If the file is missing or invalid, or either of the other sources fails, the update fails without changing the existing snapshot. Use only a page you are authorized to save and use.
