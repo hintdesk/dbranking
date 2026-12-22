@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A monthly database ranking combining three independent sources.">
+  <title>DB Ranking — the database landscape, in perspective</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell nav"><a class="brand" href="./"><span class="brand-mark">▦</span> DB Ranking<span class="brand-dot">.</span></a><span class="nav-note">An independent monthly index</span><a class="nav-link" href="#methodology">Methodology ↗</a></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> THE DATABASE LANDSCAPE, IN PERSPECTIVE</div>
+      <h1>Different sources.<br><em>One clearer picture.</em></h1>
+      <p>Three perspectives on database popularity, brought together into one monthly ranking. Explore where databases stand and how their positions change over time.</p>
+      <div class="hero-meta"><span id="as-of">WAITING FOR FIRST UPDATE</span><span class="separator"></span><span>RECIPROCAL RANK FUSION · K = 60</span></div>
+    </section>
+    <section class="ranking-section" aria-labelledby="ranking-title">
+      <div class="section-heading"><div><p class="overline">01 / THE RANKING</p><h2 id="ranking-title">The database index<span class="accent">.</span></h2><p class="subheading">A combined view, updated monthly.</p></div><div class="count-box"><strong id="database-count">—</strong><span>DATABASES<br>IN THE INDEX</span></div></div>
+      <div class="table-toolbar"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search databases..." aria-label="Search databases"></label><span id="period-label" class="period-label">LATEST SNAPSHOT</span></div>
+      <div id="status" class="status" role="status">Loading rankings…</div>
+      <div class="table-scroll"><table id="ranking-table" hidden><thead><tr><th>RANK</th><th>DATABASE</th><th>DATABASE MODEL</th><th>RANKING OVER TIME</th><th>RRF SCORE</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+      <p class="table-note">Ranks are based on the latest snapshot. History shows positions for the months collected; a dash means the database was not in that month’s index.</p>
+    </section>
+    <section class="movement" aria-labelledby="movement-title"><div class="section-heading"><div><p class="overline">02 / THE MOVEMENT</p><h2 id="movement-title">A change in perspective<span class="accent">.</span></h2><p class="subheading">Follow ranking positions across the months. Lower is better.</p></div></div><div class="chart-card"><div class="chart-caption"><span>RANKING HISTORY</span><span>SCROLL TO EXPLORE →</span></div><div id="chart" class="chart-scroll"></div></div></section>
+    <section class="method" id="methodology"><div><p class="overline">03 / THE METHOD</p><h2>Three sources.<br><em>Equal voices.</em></h2></div><div class="method-copy"><p>We start with the database names and models from <a href="https://db-engines.com/en/ranking">DB-Engines</a>, then combine its ranking with <a href="https://db-rankings.brandur.org/">Database Rankings by Brandur</a> and <a href="https://theconsensus.dev/databases.html">The Consensus</a>.</p><p>Only databases present in DB-Engines and at least one other source are included. Each available ranking contributes <strong>1 / (60 + rank)</strong>; a missing database contributes zero. Sources have equal weight. Ties are resolved by DB-Engines rank.</p><p>Snapshots are collected on the 15th of each month or manually. Source periods can differ: Brandur usually publishes the previous month. If The Consensus is unavailable, its manually saved HTML may be used and can be older. History begins with the first successful collection.</p><div id="source-periods" class="source-periods"></div></div></section>
+  </main>
+  <footer class="shell footer"><span class="brand">▦ &nbsp;DB Ranking<span class="brand-dot">.</span></span><span>THREE SOURCES. ONE VIEW.</span><a href="https://github.com/hintdesk/dbranking">VIEW ON GITHUB ↗</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
