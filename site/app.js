@@ -106,7 +106,9 @@ async function main() {
     const names = { dbEngines: 'DB-Engines', brandur: 'Brandur', consensus: 'The Consensus' };
     $('#source-periods').textContent = 'Latest source periods: ' + Object.entries(names).map(([key, name]) => {
       const source = latest.sources[key];
-      return `${name}: ${source.period ?? 'not specified'}${source.access === 'file' ? ' (saved HTML)' : ''}`;
+      const archiveDate = source.archiveTimestamp && `${source.archiveTimestamp.slice(0, 4)}-${source.archiveTimestamp.slice(4, 6)}-${source.archiveTimestamp.slice(6, 8)}`;
+      const provenance = source.access === 'file' ? ' (saved HTML)' : source.access === 'archive' ? ` (Wayback snapshot ${archiveDate})` : '';
+      return `${name}: ${source.period ?? 'not specified'}${provenance}`;
     }).join(' · ');
   }
   render();
